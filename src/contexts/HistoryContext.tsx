@@ -58,7 +58,7 @@ export const HistoryProvider = ({ children }: { children: React.ReactNode }) => 
   useEffect(() => {
     localStorage.setItem('bubbleBreathingHistory', JSON.stringify(history));
     window.dispatchEvent(new CustomEvent('subapp-sync', { detail: { type: 'history', app: 'bubble' } }));
-    window.dispatchEvent(new CustomEvent('omega-sync'));
+    window.dispatchEvent(new CustomEvent('zen-sync'));
     
     // Calculate streaks
     if (history.length === 0) {

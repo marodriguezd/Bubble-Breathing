@@ -69,13 +69,13 @@ export const ResultsScreen = () => {
     if (savedIdRef.current) {
       updateSession(savedIdRef.current, { sensations: next });
       try {
-        const storeStr = localStorage.getItem('omega_wimhof_store');
+        const storeStr = localStorage.getItem('zen_wimhof_store');
         if (storeStr) {
           const store = JSON.parse(storeStr);
           if (store.breathingHistory && store.breathingHistory[0]) {
             store.breathingHistory[0].sensations = next;
-            localStorage.setItem('omega_wimhof_store', JSON.stringify(store));
-            window.dispatchEvent(new CustomEvent('omega-store-update'));
+            localStorage.setItem('zen_wimhof_store', JSON.stringify(store));
+            window.dispatchEvent(new CustomEvent('zen-store-update'));
           }
         }
       } catch (e) {}
@@ -121,7 +121,7 @@ export const ResultsScreen = () => {
           padding: '0.8rem 0.9rem',
           textAlign: 'center'
         }}>
-          <div style={{ fontSize: '0.85rem', fontWeight: 600, color: 'var(--omega-primary-cyan, #00f0ff)', marginBottom: '0.6rem', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '0.35rem' }}>
+          <div style={{ fontSize: '0.85rem', fontWeight: 600, color: 'var(--zen-primary-cyan, #00f0ff)', marginBottom: '0.6rem', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '0.35rem' }}>
             <Sparkles size={16} />
             <span>{t('sensationTitle', { defaultValue: 'Sensaciones corporales (opcional)' })}</span>
           </div>
@@ -138,7 +138,7 @@ export const ResultsScreen = () => {
                     alignItems: 'center',
                     gap: '0.35rem',
                     background: active ? 'rgba(0, 240, 255, 0.22)' : 'rgba(255, 255, 255, 0.06)',
-                    border: active ? '1px solid var(--omega-primary-cyan, #00f0ff)' : '1px solid rgba(255, 255, 255, 0.12)',
+                    border: active ? '1px solid var(--zen-primary-cyan, #00f0ff)' : '1px solid rgba(255, 255, 255, 0.12)',
                     color: active ? '#00f0ff' : 'var(--color-muted)',
                     borderRadius: '9999px',
                     padding: '0.3rem 0.65rem',

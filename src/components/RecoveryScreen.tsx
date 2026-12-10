@@ -169,7 +169,7 @@ export const RecoveryScreen = () => {
 
       <div 
         className="instruction" 
-        style={{ color: 'var(--omega-success-green, #2ecc71)', minHeight: '3rem', display: 'flex', alignItems: 'center', justifyContent: 'center' }}
+        style={{ color: 'var(--zen-success-green, #2ecc71)', minHeight: '3rem', display: 'flex', alignItems: 'center', justifyContent: 'center' }}
       >
         {getInstructionText()}
       </div>

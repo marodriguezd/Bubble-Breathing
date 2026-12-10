@@ -43,7 +43,7 @@ export const RetentionScreen = () => {
 
         let best = 0;
         try {
-          const store = JSON.parse(localStorage.getItem('omega_wimhof_store') || '{}');
+          const store = JSON.parse(localStorage.getItem('zen_wimhof_store') || '{}');
           if (store.breathingHistory) {
             store.breathingHistory.forEach((s: any) => {
               if (Array.isArray(s.retentionTimes)) {
@@ -148,7 +148,7 @@ export const RetentionScreen = () => {
         {t('roundInfo', { current: currentRound, total: config.rounds === 11 ? '∞' : config.rounds })}
       </div>
 
-      <div className="instruction" style={{ color: 'var(--omega-primary-cyan, #00f0ff)' }}>
+      <div className="instruction" style={{ color: 'var(--zen-primary-cyan, #00f0ff)' }}>
         {t('retentionInstruction', { defaultValue: 'Apnea: Relájate y aguanta sin aire' })}
       </div>
 
@@ -181,7 +181,7 @@ export const RetentionScreen = () => {
         <div style={{
           fontSize: '0.82rem',
           fontWeight: 600,
-          color: retentionTime >= config.targetRetentionSec ? 'var(--omega-warm-amber, #ff7a00)' : 'var(--color-muted)',
+          color: retentionTime >= config.targetRetentionSec ? 'var(--zen-warm-amber, #ff7a00)' : 'var(--color-muted)',
           display: 'flex',
           alignItems: 'center',
           justifyContent: 'center',

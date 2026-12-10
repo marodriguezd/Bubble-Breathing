@@ -141,7 +141,7 @@ body {
   left: 0;
   width: 100%;
   height: 100%;
-  background: linear-gradient(90deg, var(--omega-primary-cyan, #00f0ff), var(--omega-primary-water, #0088ff));
+  background: linear-gradient(90deg, var(--zen-primary-cyan, #00f0ff), var(--zen-primary-water, #0088ff));
   transform-origin: left center;
   transform: scaleX(0) translateZ(0);
   transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
@@ -409,7 +409,7 @@ body {
   display: flex;
   align-items: center;
   justify-content: center;
-  border-radius: var(--omega-radius-bubble, 50%);
+  border-radius: var(--zen-radius-bubble, 50%);
   clip-path: none !important;
   -webkit-clip-path: none !important;
   transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
@@ -425,7 +425,7 @@ body {
   content: '';
   position: absolute;
   inset: 0;
-  border-radius: var(--omega-radius-bubble, 50%);
+  border-radius: var(--zen-radius-bubble, 50%);
   background: radial-gradient(circle at 35% 25%, rgba(255, 255, 255, 0.4) 0%, rgba(255, 255, 255, 0.08) 40%, transparent 65%);
   pointer-events: none;
   z-index: 2;
@@ -437,8 +437,8 @@ body {
   content: '';
   position: absolute;
   inset: -12%;
-  border-radius: var(--omega-radius-bubble, 50%);
-  background: radial-gradient(circle, var(--omega-glacier-glow, rgba(0, 240, 255, 0.35)) 0%, transparent 70%);
+  border-radius: var(--zen-radius-bubble, 50%);
+  background: radial-gradient(circle, var(--zen-glacier-glow, rgba(0, 240, 255, 0.35)) 0%, transparent 70%);
   pointer-events: none;
   z-index: -1;
   opacity: 0.6;
@@ -452,7 +452,7 @@ body {
 
 .phase-breathing {
   background: radial-gradient(circle at 35% 30%, rgba(255, 180, 0, 0.6) 0%, rgba(255, 122, 0, 0.35) 50%, rgba(35, 15, 5, 0.9) 100%);
-  border: 1px solid var(--omega-border-luminous-amber, rgba(255, 122, 0, 0.4));
+  border: 1px solid var(--zen-border-luminous-amber, rgba(255, 122, 0, 0.4));
   box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4), 0 0 25px rgba(255, 122, 0, 0.25);
 }
 
@@ -491,7 +491,7 @@ body {
 
 .phase-retention {
   background: radial-gradient(circle at 35% 30%, rgba(0, 240, 255, 0.55) 0%, rgba(0, 136, 255, 0.3) 50%, rgba(10, 20, 35, 0.92) 100%);
-  border: 1px solid var(--omega-border-luminous-cyan, rgba(0, 240, 255, 0.5));
+  border: 1px solid var(--zen-border-luminous-cyan, rgba(0, 240, 255, 0.5));
   box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4), 0 0 25px rgba(0, 240, 255, 0.3);
   cursor: pointer;
 }
@@ -502,7 +502,7 @@ body {
 
 .phase-recovery {
   background: radial-gradient(circle at 35% 30%, rgba(46, 204, 113, 0.55) 0%, rgba(16, 124, 65, 0.3) 50%, rgba(10, 30, 20, 0.92) 100%);
-  border: 1px solid var(--omega-border-luminous-green, rgba(46, 204, 113, 0.5));
+  border: 1px solid var(--zen-border-luminous-green, rgba(46, 204, 113, 0.5));
   box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4), 0 0 25px rgba(46, 204, 113, 0.3);
 }
 
@@ -581,14 +581,14 @@ body {
   width: 100%;
   height: 0.55rem;
   border-radius: 1rem;
-  background: linear-gradient(to right, var(--omega-primary-cyan, #00f0ff) 0%, var(--omega-primary-cyan, #00f0ff) var(--slider-fill, 0%), rgba(255, 255, 255, 0.12) var(--slider-fill, 0%), rgba(255, 255, 255, 0.12) 100%);
+  background: linear-gradient(to right, var(--zen-primary-cyan, #00f0ff) 0%, var(--zen-primary-cyan, #00f0ff) var(--slider-fill, 0%), rgba(255, 255, 255, 0.12) var(--slider-fill, 0%), rgba(255, 255, 255, 0.12) 100%);
   border: 1px solid rgba(255, 255, 255, 0.08);
   box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.35);
   outline: none;
   display: block;
   margin: 0.8rem 0;
   cursor: pointer;
-  accent-color: var(--omega-primary-cyan, #00f0ff);
+  accent-color: var(--zen-primary-cyan, #00f0ff);
 }
 
 .slider::-webkit-slider-thumb {
@@ -597,7 +597,7 @@ body {
   width: 1.6rem;
   height: 1.6rem;
   border-radius: 50%;
-  background: linear-gradient(135deg, var(--omega-primary-cyan, #00f0ff), #0077cc);
+  background: linear-gradient(135deg, var(--zen-primary-cyan, #00f0ff), #0077cc);
   cursor: pointer;
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5), 0 0 10px rgba(0, 240, 255, 0.5), inset 0 0 8px rgba(255, 255, 255, 0.3);
   border: 2px solid #fff;
