@@ -1236,3 +1236,114 @@ html[data-theme="light"] .advanced-settings-details[open] {
     padding: 0.5rem;
   }
 }
+/* Accessibility: visible keyboard focus */
+:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+}
+
+.slider:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 4px;
+}
+
+/* Safety warning (health advisory, shown before first practice) */
+.safety-card {
+  width: 100%;
+  border: 1px solid var(--color-danger);
+  background: var(--color-glass-white);
+  border-radius: 1.25rem;
+  padding: 1rem 1.1rem;
+  margin-top: 0.6rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  box-sizing: border-box;
+}
+
+.safety-card-header {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-weight: 700;
+  font-size: 1rem;
+  color: var(--color-danger);
+}
+
+.safety-text {
+  font-size: 0.85rem;
+  line-height: 1.5;
+  color: var(--color-text);
+  margin: 0;
+}
+
+.safety-ack-btn {
+  align-self: flex-end;
+  background: linear-gradient(135deg, var(--color-primary), #3b8d99);
+  color: #fff;
+  border: none;
+  padding: 0.6rem 1.4rem;
+  border-radius: 1rem;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s;
+}
+
+.safety-ack-btn:hover {
+  transform: translateY(-2px);
+}
+
+.safety-details {
+  width: 100%;
+  border: 1px solid var(--color-glass-border);
+  background: var(--color-glass-white);
+  border-radius: 1.25rem;
+  overflow: hidden;
+  transition: all 0.3s ease;
+  margin-top: 0.6rem;
+  box-sizing: border-box;
+}
+
+.safety-summary {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.85rem 1.1rem;
+  cursor: pointer;
+  list-style: none;
+  user-select: none;
+}
+
+.safety-summary::-webkit-details-marker {
+  display: none;
+}
+
+.safety-summary-left {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-weight: 600;
+  font-size: 0.95rem;
+}
+
+.safety-arrow {
+  font-size: 0.75rem;
+  color: var(--color-muted);
+  transition: transform 0.3s ease;
+}
+
+.safety-details[open] .safety-arrow {
+  transform: rotate(180deg);
+}
+
+.safety-expanded-content {
+  padding: 0.5rem 1.1rem 1rem 1.1rem;
+}
+
+.start-button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+}

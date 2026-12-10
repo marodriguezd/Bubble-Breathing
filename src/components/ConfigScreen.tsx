@@ -4,7 +4,9 @@ import { useSession } from '../contexts/SessionContext';
 import { useTranslation } from '../hooks/useTranslation';
 import { BreathingSphere } from './BreathingSphere';
 import { speedSettings, getBreathTiming } from '../hooks/useBreathingTimer';
-import { VolumeX, CloudRain, Wind, Waves, Play, Square } from 'lucide-react';
+import { VolumeX, CloudRain, Wind, Waves, Play, Square, ShieldAlert } from 'lucide-react';
+
+const SAFETY_ACK_KEY = 'zen_safety_ack_breathing';
 
 export const ConfigScreen = () => {
   const { config, updateConfig } = useSettings();
@@ -14,6 +16,13 @@ export const ConfigScreen = () => {
   const [previewBreathCount, setPreviewBreathCount] = useState(1);
   const [previewSubPhase, setPreviewSubPhase] = useState<'idle' | 'inhale' | 'exhale'>('idle');
   const [testingSoundscape, setTestingSoundscape] = useState<boolean>(false);
+  const [safetyAcked, setSafetyAcked] = useState<boolean>(() => {
+    try {
+      return localStorage.getItem(SAFETY_ACK_KEY) === 'true';
+    } catch {
+      return false;
+    }
+  });
   const [isTabActive, setIsTabActive] = useState<boolean>(true);
   const testSoundscapeRef = useRef<HTMLAudioElement | null>(null);
   const currentTrackRef = useRef<string>('');
@@ -29,7 +38,17 @@ export const ConfigScreen = () => {
     return () => window.removeEventListener('zen-tab-change', onTabChange);
   }, []);
 
+  const handleSafetyAck = () => {
+    try {
+      localStorage.setItem(SAFETY_ACK_KEY, 'true');
+    } catch {
+      // Storage unavailable: acknowledging still applies to this session.
+    }
+    setSafetyAcked(true);
+  };
+
   const handleStart = () => {
+    if (!safetyAcked) return;
     setTestingSoundscape(false);
     setIsPlaying(true);
     setCurrentRound(1);
@@ -381,9 +400,22 @@ export const ConfigScreen = () => {
         {t('estimated_time')}: <span id="estimated-time">{getEstimatedTime()}</span>
       </div>
       
+      {!safetyAcked && (
+        <div className="safety-card" role="alert">
+          <div className="safety-card-header">
+            <ShieldAlert size={20} />
+            <span>{t('safetyTitle')}</span>
+          </div>
+          <p className="safety-text">{t('safetyText')}</p>
+          <button type="button" className="safety-ack-btn" onClick={handleSafetyAck}>
+            {t('safetyAckBtn')}
+          </button>
+        </div>
+      )}
+
       <div className="config-buttons">
-        <button 
-          className="reset-config-btn" 
+        <button
+          className="reset-config-btn"
           onClick={() => {
             updateConfig({ speed: 'standard', customTime: 3.0, rounds: 3, breaths: 30, volume: 0.5, soundscape: 'none', targetRetentionSec: 0 });
             setTestingSoundscape(false);
@@ -400,8 +432,21 @@ export const ConfigScreen = () => {
         >
           {t('statsBtn', { defaultValue: 'Stats' })}
         </button>
-        <button className="start-button" onClick={handleStart}>{t('startBtn')}</button>
+        <button className="start-button" onClick={handleStart} disabled={!safetyAcked}>{t('startBtn')}</button>
       </div>
+
+      <details className="safety-details">
+        <summary className="safety-summary">
+          <span className="safety-summary-left">
+            <ShieldAlert size={16} />
+            <span>{t('safetyTitle')}</span>
+          </span>
+          <span className="safety-arrow">▼</span>
+        </summary>
+        <div className="safety-expanded-content">
+          <p className="safety-text">{t('safetyText')}</p>
+        </div>
+      </details>
     </div>
   );
 };
