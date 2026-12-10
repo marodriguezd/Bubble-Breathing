@@ -22,11 +22,35 @@ export interface HistoryState {
 
 export const HistoryContext = createContext<HistoryState | null>(null);
 
+const HISTORY_KEY = 'bubbleBreathingHistory';
+
+// Protected load (same pattern as SettingsContext): a corrupt or
+// non-array payload must never crash the provider during render. The
+// raw payload is quarantined under `<key>_quarantine` (first copy only)
+// before falling back to an empty history.
+const loadHistory = (): SessionHistory[] => {
+  const saved = localStorage.getItem(HISTORY_KEY);
+  if (!saved) return [];
+  try {
+    const parsed = JSON.parse(saved);
+    if (Array.isArray(parsed)) return parsed;
+    throw new Error(`Stored ${HISTORY_KEY} is not an array`);
+  } catch (e) {
+    console.error(e);
+    try {
+      const quarantineKey = `${HISTORY_KEY}_quarantine`;
+      if (!localStorage.getItem(quarantineKey)) {
+        localStorage.setItem(quarantineKey, saved);
+      }
+    } catch {
+      // Quarantine is best-effort: never throw while recovering.
+    }
+    return [];
+  }
+};
+
 export const HistoryProvider = ({ children }: { children: React.ReactNode }) => {
-  const [history, setHistory] = useState<SessionHistory[]>(() => {
-    const saved = localStorage.getItem('bubbleBreathingHistory');
-    return saved ? JSON.parse(saved) : [];
-  });
+  const [history, setHistory] = useState<SessionHistory[]>(loadHistory);
 
   const [currentStreak, setCurrentStreak] = useState(0);
   const [longestStreak, setLongestStreak] = useState(0);
