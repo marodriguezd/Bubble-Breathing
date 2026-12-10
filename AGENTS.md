@@ -31,7 +31,7 @@ Ahora sigue con §1 para entender el proyecto.
 
 ## 1. Resumen del proyecto
 
-**Bubble Breathing** es una **PWA 100% client-side y offline-first** que guía al usuario en ciclos de respiración tipo *Wim Hof* (65 % inhalación / 35 % exhalación) y entrenamiento de apnea (retención + recuperación guiada).
+**Bubble Breathing** es una **PWA 100% client-side y offline-first** que guía al usuario en ciclos de respiración tipo *Wim Hof* (60 % inhalación / 40 % exhalación) y entrenamiento de apnea (retención + recuperación guiada).
 
 **Arquitectura básica:**
 
@@ -63,7 +63,7 @@ Ahora sigue con §1 para entender el proyecto.
 | Audio ambiente | MP3 en `/public/assets/` | — | WAV originales se generan con `scripts/generate_sounds.py` (Python) |
 | CI/CD | GitHub Actions | — | `npm ci && npm run build` → Pages (`ubuntu-latest`, Node 20) |
 
-**Lockfiles presentes:** `package-lock.json`, `pnpm-lock.yaml`, `bun.lock`. El repo soporta los tres package managers, pero el CI usa **npm** (`npm ci`). Para evitar drift, usa `npm` en CI/CD-consistent runs y `pnpm`/`bun` localmente sólo si lo prefieres.
+**Lockfile:** solo `package-lock.json`. El CI usa **npm** (`npm ci`), así que npm es el gestor de referencia; los antiguos `pnpm-lock.yaml` y `bun.lock` se eliminaron para evitar drift entre gestores.
 
 ---
 
@@ -71,8 +71,7 @@ Ahora sigue con §1 para entender el proyecto.
 
 ```bash
 # Instalar dependencias
-npm install          # alineado con CI
-# o:  pnpm install / bun install
+npm install          # alineado con CI (único lockfile: package-lock.json)
 
 # Desarrollo (Vite dev server con HMR + SW en dev)
 npm run dev
@@ -304,7 +303,7 @@ vibrate(pattern: number | number[]): void
 - `npm run build` debe compilar sin errores de TS.
 - Si modificas estilos, verifica también `css/style.css` y sincronízalo si está muy desincronizado (manual).
 - Si modificas sonidos WAV fuente (Python), regenera con `python scripts/generate_sounds.py` y commitea los WAV resultantes.
-- Si modificas la lógica de fases, lee `PROJECT.md` para entender las features existentes (Last Breath Amplified, Per-Minute Cue, Wim Hof 65/35) y no las rompas silenciosamente.
+- Si modificas la lógica de fases, lee `PROJECT.md` para entender las features existentes (Last Breath Amplified, Per-Minute Cue, Wim Hof 60/40) y no las rompas silenciosamente.
 
 ---
 
@@ -326,7 +325,7 @@ vibrate(pattern: number | number[]): void
 ## 7. Glosario mínimo (solo términos con trampa semántica)
 
 - **Last breath**: la respiración N-ésima (= `config.breaths`) inmediatamente antes de la apnea; recibe feedback sensorial **amplificado**. Condición: `breathRef.current === config.breaths` en `useBreathingTimer`.
-- **Wim Hof ratio**: 65 % inhalación, 35 % exhalación (ratio **deliberado** del proyecto, no bug; un comentarío en el código lo justifica).
+- **Wim Hof ratio**: 60 % inhalación, 40 % exhalación. Es lo que implementa `getBreathTiming` en `useBreathingTimer.ts` (`totalMs * 0.60`, con su comentario «~60 % / ~40 %»); los presets de `speedSettings` rondan esa misma proporción. Si el código cambia el ratio, esta es la línea a actualizar.
 - **Sentinel `11`**: doble rol — `max` del slider de rounds **y** valor que activa el "modo ∞" en cálculos de progreso/tiempo.
 
 ---

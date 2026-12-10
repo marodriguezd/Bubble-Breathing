@@ -73,9 +73,10 @@ export const ExerciseScreen = () => {
         {t('roundInfo', { current: currentRound, total: config.rounds === 11 ? '∞' : config.rounds })}
       </div>
 
-      <div 
-        className="instruction" 
+      <div
+        className="instruction"
         id="exerciseInstruction"
+        aria-live="polite"
         style={{ minHeight: '3rem', display: 'flex', alignItems: 'center', justifyContent: 'center' }}
       >
         {getSubPhaseInstruction()}

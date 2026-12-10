@@ -194,15 +194,17 @@ export const RetentionScreen = () => {
         </div>
       )}
 
-      <BreathingSphere
-        phase="retention"
-        scale={isPaused ? 1.0 : 1.05}
-        isPulsing={!isPaused}
-        progress={config.targetRetentionSec > 0 ? Math.min(100, Math.round((retentionTime / config.targetRetentionSec) * 100)) : 0}
-        durationMs={800}
-        onClick={handleTransitionToRecovery}
-        counter={formatTimeDigital(retentionTime)}
-      />
+      <div aria-live="polite">
+        <BreathingSphere
+          phase="retention"
+          scale={isPaused ? 1.0 : 1.05}
+          isPulsing={!isPaused}
+          progress={config.targetRetentionSec > 0 ? Math.min(100, Math.round((retentionTime / config.targetRetentionSec) * 100)) : 0}
+          durationMs={800}
+          onClick={handleTransitionToRecovery}
+          counter={formatTimeDigital(retentionTime)}
+        />
+      </div>
 
       <div className="tap-instruction" style={{ fontSize: '0.85rem' }}>
         {t('tapInstruction', { defaultValue: 'Pulsa el hexágono cuando sientas la necesidad de respirar' })}

@@ -76,7 +76,10 @@ const bubbleTranslations = {
     phaseRecovery: "Recuperación",
     pauseLabel: "Pausa",
     resumeLabel: "Reanudar",
-    resetSessionLabel: "Reiniciar sesión"
+    resetSessionLabel: "Reiniciar sesión",
+    safetyTitle: "Seguridad",
+    safetyText: "La respiración profunda con hiperventilación y las retenciones (apnea) producen efectos fisiológicos intensos y pueden provocar desmayos. Nunca practiques en el agua (piscina, bañera), conduciendo, de pie o manejando maquinaria: practica siempre tumbado o sentado en un lugar seguro. Detente y respira con normalidad si sientes mareo, hormigueo o malestar. Consulta a un médico antes de practicar si tienes problemas cardiovasculares, epilepsia o estás embarazada. Estas técnicas no son un tratamiento médico.",
+    safetyAckBtn: "Entendido"
   },
   en: {
     appTitle: "Bubble Breathing",
@@ -154,7 +157,10 @@ const bubbleTranslations = {
     phaseRecovery: "Recovery",
     pauseLabel: "Pause",
     resumeLabel: "Resume",
-    resetSessionLabel: "Reset session"
+    resetSessionLabel: "Reset session",
+    safetyTitle: "Safety",
+    safetyText: "Deep breathing with hyperventilation and breath retention produces powerful physiological effects and can cause fainting. Never practice in water (pool, bathtub), while driving, standing up, or operating machinery: always practice lying down or seated in a safe place. Stop and breathe normally if you feel dizzy, tingling, or unwell. Consult a physician before practicing if you have cardiovascular conditions, epilepsy, or are pregnant. These techniques are not medical treatment.",
+    safetyAckBtn: "I understand"
   },
   fr: {
     appTitle: "Bubble Breathing",
@@ -232,7 +238,10 @@ const bubbleTranslations = {
     phaseRecovery: "Récupération",
     pauseLabel: "Pause",
     resumeLabel: "Reprendre",
-    resetSessionLabel: "Réinitialiser la séance"
+    resetSessionLabel: "Réinitialiser la séance",
+    safetyTitle: "Sécurité",
+    safetyText: "La respiration profonde avec hyperventilation et les apnées (rétention du souffle) produisent des effets physiologiques intenses et peuvent provoquer un évanouissement. Ne pratiquez jamais dans l'eau (piscine, baignoire), au volant, debout ou en utilisant des machines : pratiquez toujours allongé ou assis dans un endroit sûr. Arrêtez et respirez normalement si vous ressentez des vertiges, des picotements ou un malaise. Consultez un médecin avant de pratiquer si vous avez des problèmes cardiovasculaires, de l'épilepsie ou si vous êtes enceinte. Ces techniques ne constituent pas un traitement médical.",
+    safetyAckBtn: "J'ai compris"
   },
   it: {
     appTitle: "Bubble Breathing",
@@ -310,7 +319,10 @@ const bubbleTranslations = {
     phaseRecovery: "Recupero",
     pauseLabel: "Pausa",
     resumeLabel: "Riprendi",
-    resetSessionLabel: "Ripristina sessione"
+    resetSessionLabel: "Ripristina sessione",
+    safetyTitle: "Sicurezza",
+    safetyText: "La respirazione profonda con iperventilazione e le apnee (trattenimento del respiro) producono effetti fisiologici intensi e possono causare svenimenti. Non praticare mai in acqua (piscina, vasca), alla guida, in piedi o usando macchinari: pratica sempre da sdraiato o seduto in un luogo sicuro. Fermati e respira normalmente se avverti vertigini, formicolio o malessere. Consulta un medico prima di praticare se hai problemi cardiovascolari, epilessia o sei in gravidanza. Queste tecniche non sono un trattamento medico.",
+    safetyAckBtn: "Ho capito"
   },
   de: {
     appTitle: "Bubble Breathing",
@@ -388,7 +400,10 @@ const bubbleTranslations = {
     phaseRecovery: "Erholung",
     pauseLabel: "Pause",
     resumeLabel: "Fortsetzen",
-    resetSessionLabel: "Sitzung zurücksetzen"
+    resetSessionLabel: "Sitzung zurücksetzen",
+    safetyTitle: "Sicherheit",
+    safetyText: "Tiefes Atmen mit Hyperventilation und Atemanhalten (Retention) hat starke physiologische Wirkungen und kann zu Ohnmacht führen. Übe niemals im Wasser (Pool, Badewanne), beim Autofahren, im Stehen oder beim Bedienen von Maschinen: Übe immer liegend oder sitzend an einem sicheren Ort. Höre auf und atme normal weiter, wenn dir schwindelig wird, es kribbelt oder dir unwohl ist. Sprich vor dem Üben mit einem Arzt, wenn du Herz-Kreislauf-Probleme oder Epilepsie hast oder schwanger bist. Diese Techniken sind keine medizinische Behandlung.",
+    safetyAckBtn: "Verstanden"
   },
   pt: {
     appTitle: "Bubble Breathing",
@@ -466,7 +481,10 @@ const bubbleTranslations = {
     phaseRecovery: "Recuperação",
     pauseLabel: "Pausa",
     resumeLabel: "Retomar",
-    resetSessionLabel: "Reiniciar sessão"
+    resetSessionLabel: "Reiniciar sessão",
+    safetyTitle: "Segurança",
+    safetyText: "A respiração profunda com hiperventilação e as retenções (apneia) produzem efeitos fisiológicos intensos e podem provocar desmaios. Nunca pratiques na água (piscina, banheira), a conduzir, de pé ou a operar máquinas: pratica sempre deitado ou sentado num local seguro. Para e respira normalmente se sentires tonturas, formigueiro ou mal-estar. Consulta um médico antes de praticar se tiveres problemas cardiovasculares, epilepsia ou estiveres grávida. Estas técnicas não são um tratamento médico.",
+    safetyAckBtn: "Entendi"
   },
   zh: {
     appTitle: "泡泡呼吸",
@@ -544,7 +562,10 @@ const bubbleTranslations = {
     phaseRecovery: "恢复",
     pauseLabel: "暂停",
     resumeLabel: "继续",
-    resetSessionLabel: "重置会话"
+    resetSessionLabel: "重置会话",
+    safetyTitle: "安全提示",
+    safetyText: "深呼吸、过度换气和屏息（憋气）会产生强烈的生理反应，可能导致晕厥。切勿在水中（泳池、浴缸）、驾驶时、站立时或操作机器时练习：请始终在安全的地方躺着或坐着练习。如感到头晕、刺痛或不适，请停止并正常呼吸。如患有心血管疾病、癫痫或怀孕，请在练习前咨询医生。这些技巧不能替代医疗治疗。",
+    safetyAckBtn: "我已了解"
   },
 };
 
