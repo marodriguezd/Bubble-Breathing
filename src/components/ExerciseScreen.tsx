@@ -68,7 +68,7 @@ export const ExerciseScreen = () => {
   };
 
   return (
-    <div id="exerciseScreen" className="screen active" style={{ justifyContent: 'space-evenly' }}>
+    <div id="bubbleExerciseScreen" className="screen active" style={{ justifyContent: 'space-evenly' }}>
       <div className="round-info" id="roundInfo">
         {t('roundInfo', { current: currentRound, total: config.rounds === 11 ? '∞' : config.rounds })}
       </div>
