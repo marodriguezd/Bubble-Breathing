@@ -768,7 +768,7 @@ body {
 }
 
 /* Specific adjustment for Exercise, Retention, and Recovery Screens to ensure stable layout */
-#exerciseScreen,
+#bubbleExerciseScreen,
 #retentionScreen,
 #recoveryScreen {
   justify-content: flex-start;
@@ -776,13 +776,13 @@ body {
   padding-bottom: calc(1.5rem + env(safe-area-inset-bottom));
 }
 
-#exerciseScreen .round-info,
+#bubbleExerciseScreen .round-info,
 #retentionScreen .round-info,
 #recoveryScreen .round-info {
   margin-top: 0.5rem;
 }
 
-#exerciseScreen .instruction,
+#bubbleExerciseScreen .instruction,
 #retentionScreen .instruction,
 #recoveryScreen .instruction {
   margin-top: 1rem;
@@ -793,7 +793,7 @@ body {
   justify-content: center;
 }
 
-#exerciseScreen .hexagon-container,
+#bubbleExerciseScreen .hexagon-container,
 #retentionScreen .hexagon-container,
 #recoveryScreen .hexagon-container {
   flex: 1;

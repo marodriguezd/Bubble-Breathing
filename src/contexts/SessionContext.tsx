@@ -20,6 +20,7 @@ interface SessionState {
   recoverySubPhase: RecoverySubPhase;
   roundResults: RoundResult[];
   sessionStartTime: number | null;
+  getSessionActiveSeconds: () => number;
   setPhase: (phase: SessionPhase) => void;
   setCurrentRound: (round: number | ((prev: number) => number)) => void;
   setCurrentBreath: (breath: number | ((prev: number) => number)) => void;
@@ -62,6 +63,35 @@ export const SessionProvider = ({ children }: { children: React.ReactNode }) => 
     setIsPaused(prev => !prev);
   }, []);
 
+  // Accumulated *active* session time (Block 2, audit finding 19): time
+  // spent in an active phase while not paused, accumulated from monotonic
+  // performance.now() deltas. Kept in refs and read through
+  // getSessionActiveSeconds() so consumers (ResultsScreen) can report an
+  // honest session duration — pauses excluded — without re-rendering the
+  // tree on every frame.
+  const activeAccumMsRef = React.useRef(0);
+  const activeSegmentStartRef = React.useRef<number | null>(null);
+
+  React.useEffect(() => {
+    const isActivePhase = phase === 'breathing' || phase === 'retention' || phase === 'recovery';
+    if (isActivePhase && !isPaused) {
+      if (activeSegmentStartRef.current === null) {
+        activeSegmentStartRef.current = performance.now();
+      }
+    } else if (activeSegmentStartRef.current !== null) {
+      activeAccumMsRef.current += performance.now() - activeSegmentStartRef.current;
+      activeSegmentStartRef.current = null;
+    }
+  }, [phase, isPaused]);
+
+  const getSessionActiveSeconds = useCallback(() => {
+    let ms = activeAccumMsRef.current;
+    if (activeSegmentStartRef.current !== null) {
+      ms += performance.now() - activeSegmentStartRef.current;
+    }
+    return Math.round(ms / 1000);
+  }, []);
+
   const resetSession = useCallback(() => {
     setPhase('idle');
     setCurrentRound(1);
@@ -73,6 +103,8 @@ export const SessionProvider = ({ children }: { children: React.ReactNode }) => 
     setRecoverySubPhase('idle');
     setRoundResults([]);
     setSessionStartTime(null);
+    activeAccumMsRef.current = 0;
+    activeSegmentStartRef.current = null;
   }, []);
 
   React.useEffect(() => {
@@ -83,14 +115,24 @@ export const SessionProvider = ({ children }: { children: React.ReactNode }) => 
   }, [phase, isPaused]);
 
   React.useEffect(() => {
-    const handlePauseSession = (e: any) => {
-      if (typeof e.detail?.pause === 'boolean') {
-        setIsPaused(e.detail.pause);
+    const handlePauseSession = (e: Event) => {
+      const detail = (e as CustomEvent<{ pause?: boolean; exit?: boolean }>).detail;
+      if (detail?.exit) {
+        // Hub confirmed exit (Block 2, audit finding 3): full session reset,
+        // the same semantics Hydrocicle already had. Timers and audio stop
+        // because resetSession() returns phase to 'idle' and clears
+        // isPlaying/isPaused; without this, a "cancelled" session kept
+        // running (unpaused) in its hidden view.
+        resetSession();
+        return;
+      }
+      if (typeof detail?.pause === 'boolean') {
+        setIsPaused(detail.pause);
       }
     };
     window.addEventListener('zen-pause-session', handlePauseSession);
     return () => window.removeEventListener('zen-pause-session', handlePauseSession);
-  }, []);
+  }, [resetSession]);
 
   return (
     <SessionContext.Provider value={{
@@ -105,6 +147,7 @@ export const SessionProvider = ({ children }: { children: React.ReactNode }) => 
       recoverySubPhase, setRecoverySubPhase,
       roundResults, setRoundResults,
       sessionStartTime, setSessionStartTime,
+      getSessionActiveSeconds,
       resetSession
     }}>
       {children}

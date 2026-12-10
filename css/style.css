@@ -697,19 +697,19 @@ body {
 }
 
 /* Specific adjustment for Exercise and Recovery Screens to ensure stable layout */
-#exerciseScreen,
+#bubbleExerciseScreen,
 #recoveryScreen {
   justify-content: flex-start;
   /* Use manual flex distribution for stability */
   padding-bottom: calc(1.5rem + env(safe-area-inset-bottom));
 }
 
-#exerciseScreen .round-info,
+#bubbleExerciseScreen .round-info,
 #recoveryScreen .round-info {
   margin-top: 0.5rem;
 }
 
-#exerciseScreen .instruction,
+#bubbleExerciseScreen .instruction,
 #recoveryScreen .instruction {
   margin-top: 1rem;
   min-height: 4rem;
@@ -719,7 +719,7 @@ body {
   justify-content: center;
 }
 
-#exerciseScreen .hexagon-container,
+#bubbleExerciseScreen .hexagon-container,
 #recoveryScreen .hexagon-container {
   flex: 1;
   /* Take all available space to keep hexagon centered */

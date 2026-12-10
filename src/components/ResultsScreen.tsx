@@ -16,7 +16,7 @@ const SENSATION_OPTIONS = [
 ];
 
 export const ResultsScreen = () => {
-  const { phase, resetSession, roundResults, sessionStartTime } = useSession();
+  const { phase, resetSession, roundResults, getSessionActiveSeconds } = useSession();
   const { config } = useSettings();
   const { addSession, updateSession, currentStreak, longestStreak } = useHistory();
   const { t } = useTranslation();
@@ -31,7 +31,10 @@ export const ResultsScreen = () => {
     : 0;
 
   if (phase === 'finished' && sessionDurationRef.current === null) {
-    const measuredDuration = sessionStartTime ? Math.max(0, Math.round((Date.now() - sessionStartTime) / 1000)) : 0;
+    // Total session duration = accumulated *active* time from the session
+    // context (Block 2, audit finding 19). The previous Date.now() delta
+    // from session start also counted every pause, inflating the total.
+    const measuredDuration = getSessionActiveSeconds();
     sessionDurationRef.current = Math.max(measuredDuration, totalRetentionTime);
   }
 
@@ -72,8 +75,14 @@ export const ResultsScreen = () => {
         const storeStr = localStorage.getItem('zen_wimhof_store');
         if (storeStr) {
           const store = JSON.parse(storeStr);
-          if (store.breathingHistory && store.breathingHistory[0]) {
-            store.breathingHistory[0].sensations = next;
+          // Write sensations onto the record of the session just saved,
+          // located by its id (Block 2, audit finding 23) — index [0] is
+          // only the newest in append order, not after an overwrite import.
+          const record = Array.isArray(store.breathingHistory)
+            ? store.breathingHistory.find((s: any) => s.id === savedIdRef.current)
+            : undefined;
+          if (record) {
+            record.sensations = next;
             localStorage.setItem('zen_wimhof_store', JSON.stringify(store));
             window.dispatchEvent(new CustomEvent('zen-store-update'));
           }
