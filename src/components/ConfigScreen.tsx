@@ -25,8 +25,8 @@ export const ConfigScreen = () => {
         setIsTabActive(detail.tab === 'breathing');
       }
     };
-    window.addEventListener('omega-tab-change', onTabChange);
-    return () => window.removeEventListener('omega-tab-change', onTabChange);
+    window.addEventListener('zen-tab-change', onTabChange);
+    return () => window.removeEventListener('zen-tab-change', onTabChange);
   }, []);
 
   const handleStart = () => {

@@ -77,7 +77,7 @@ export const SessionProvider = ({ children }: { children: React.ReactNode }) => 
 
   React.useEffect(() => {
     const isActive = ['breathing', 'retention', 'recovery'].includes(phase);
-    window.dispatchEvent(new CustomEvent('omega-session-state', {
+    window.dispatchEvent(new CustomEvent('zen-session-state', {
       detail: { active: isActive, isPaused, app: 'bubble' }
     }));
   }, [phase, isPaused]);
@@ -88,8 +88,8 @@ export const SessionProvider = ({ children }: { children: React.ReactNode }) => 
         setIsPaused(e.detail.pause);
       }
     };
-    window.addEventListener('omega-pause-session', handlePauseSession);
-    return () => window.removeEventListener('omega-pause-session', handlePauseSession);
+    window.addEventListener('zen-pause-session', handlePauseSession);
+    return () => window.removeEventListener('zen-pause-session', handlePauseSession);
   }, []);
 
   return (

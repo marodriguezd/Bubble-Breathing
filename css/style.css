@@ -141,7 +141,7 @@ body {
   left: 0;
   width: 100%;
   height: 100%;
-  background: linear-gradient(90deg, var(--omega-primary-cyan, #00f0ff), var(--omega-primary-water, #0088ff));
+  background: linear-gradient(90deg, var(--zen-primary-cyan, #00f0ff), var(--zen-primary-water, #0088ff));
   transform-origin: left center;
   transform: scaleX(0) translateZ(0);
   transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
